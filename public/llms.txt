@@ -55,24 +55,6 @@ Zonoir provides EMR software, appointment booking, patient management, visit rec
 - Nutritionist: https://zonoir.com/doctors/nutritionist
 - Diabetologist: https://zonoir.com/doctors/diabetologist
 
-## EMR Software by City
-
-- Lahore: https://zonoir.com/emr-software-for-doctors-in-lahore
-- Karachi: https://zonoir.com/emr-software-for-doctors-in-karachi
-- Islamabad: https://zonoir.com/emr-software-for-doctors-in-islamabad
-- Rawalpindi: https://zonoir.com/emr-software-for-doctors-in-rawalpindi
-- Faisalabad: https://zonoir.com/emr-software-for-doctors-in-faisalabad
-- Multan: https://zonoir.com/emr-software-for-doctors-in-multan
-- Peshawar: https://zonoir.com/emr-software-for-doctors-in-peshawar
-- Quetta: https://zonoir.com/emr-software-for-doctors-in-quetta
-- Sialkot: https://zonoir.com/emr-software-for-doctors-in-sialkot
-- Gujranwala: https://zonoir.com/emr-software-for-doctors-in-gujranwala
-- Hyderabad: https://zonoir.com/emr-software-for-doctors-in-hyderabad
-- Bahawalpur: https://zonoir.com/emr-software-for-doctors-in-bahawalpur
-- Sargodha: https://zonoir.com/emr-software-for-doctors-in-sargodha
-- Sukkur: https://zonoir.com/emr-software-for-doctors-in-sukkur
-- Abbottabad: https://zonoir.com/emr-software-for-doctors-in-abbottabad
-
 ## Sitemaps
 
 - Dynamic Sitemap: https://app.zonoir.com/functions/v1/dynamic-sitemap

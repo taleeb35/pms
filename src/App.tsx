@@ -19,21 +19,6 @@ const ClinicManagementSoftware = lazy(() => import("./pages/ClinicManagementSoft
 const ClinicManagementSystemGuide = lazy(() => import("./pages/ClinicManagementSystemGuide"));
 const ClinicSoftwareSmallPractices = lazy(() => import("./pages/ClinicSoftwareSmallPractices"));
 const Reviews = lazy(() => import("./pages/Reviews"));
-const CityLahore = lazy(() => import("./pages/CityLahore"));
-const CityKarachi = lazy(() => import("./pages/CityKarachi"));
-const CityIslamabad = lazy(() => import("./pages/CityIslamabad"));
-const CityRawalpindi = lazy(() => import("./pages/CityRawalpindi"));
-const CityFaisalabad = lazy(() => import("./pages/CityFaisalabad"));
-const CityMultan = lazy(() => import("./pages/CityMultan"));
-const CityPeshawar = lazy(() => import("./pages/CityPeshawar"));
-const CityQuetta = lazy(() => import("./pages/CityQuetta"));
-const CitySialkot = lazy(() => import("./pages/CitySialkot"));
-const CityGujranwala = lazy(() => import("./pages/CityGujranwala"));
-const CityHyderabad = lazy(() => import("./pages/CityHyderabad"));
-const CityBahawalpur = lazy(() => import("./pages/CityBahawalpur"));
-const CitySargodha = lazy(() => import("./pages/CitySargodha"));
-const CitySukkur = lazy(() => import("./pages/CitySukkur"));
-const CityAbbottabad = lazy(() => import("./pages/CityAbbottabad"));
 const AdminLogin = lazy(() => import("./pages/AdminLogin"));
 const SignUp = lazy(() => import("./pages/SignUp"));
 const SharedInvoice = lazy(() => import("./pages/SharedInvoice"));
@@ -242,21 +227,6 @@ const App = () => (
           <Route path="/clinic-management-system-guide" element={<MarketingRedirect><ClinicManagementSystemGuide /></MarketingRedirect>} />
           <Route path="/clinic-software-small-practices" element={<MarketingRedirect><ClinicSoftwareSmallPractices /></MarketingRedirect>} />
           <Route path="/reviews" element={<MarketingRedirect><Reviews /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-lahore" element={<MarketingRedirect><CityLahore /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-karachi" element={<MarketingRedirect><CityKarachi /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-islamabad" element={<MarketingRedirect><CityIslamabad /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-rawalpindi" element={<MarketingRedirect><CityRawalpindi /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-faisalabad" element={<MarketingRedirect><CityFaisalabad /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-multan" element={<MarketingRedirect><CityMultan /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-peshawar" element={<MarketingRedirect><CityPeshawar /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-quetta" element={<MarketingRedirect><CityQuetta /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-sialkot" element={<MarketingRedirect><CitySialkot /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-gujranwala" element={<MarketingRedirect><CityGujranwala /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-hyderabad" element={<MarketingRedirect><CityHyderabad /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-bahawalpur" element={<MarketingRedirect><CityBahawalpur /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-sargodha" element={<MarketingRedirect><CitySargodha /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-sukkur" element={<MarketingRedirect><CitySukkur /></MarketingRedirect>} />
-          <Route path="/emr-software-for-doctors-in-abbottabad" element={<MarketingRedirect><CityAbbottabad /></MarketingRedirect>} />
           <Route path="/knowledge-base" element={<KnowledgeBase />} /> {/* zonoir.com sends the knowledge base here; redirecting back made a blank loop */}
           <Route path="/knowledge-base/:slug" element={<KnowledgeBaseArticle />} />
           <Route path="/doctor/knowledge-base" element={<Layout><KBEmbeddedProvider><KnowledgeBase /></KBEmbeddedProvider></Layout>} />
