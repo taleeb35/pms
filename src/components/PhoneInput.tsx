@@ -3,6 +3,7 @@ import { parsePhoneNumberFromString } from "libphonenumber-js/min";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { activeRegion, countryOptions, dialCode } from "@/lib/region";
+import { useRegion } from "@/contexts/RegionContext";
 
 // A5: phone number with a country-code picker. Drop-in for <Input> on phone fields:
 // it calls onChange with an input-like event whose value is
@@ -28,16 +29,18 @@ const splitValue = (value: string, home: string): { country: string; national: s
 };
 
 const PhoneInput = forwardRef<HTMLInputElement, Props>(({ value, onChange, className, placeholder, disabled, ...rest }, ref) => {
-  const home = activeRegion().country_code;
+  const region = useRegion(); // re-render when the account's country loads
+  const countries = useMemo(countryOptions, []);
+  const known = (c?: string | null) => !!c && countries.some((o) => o.code === c);
+  const home = known(region.country_code) ? region.country_code : known(activeRegion().country_code) ? activeRegion().country_code : "PK";
   const initial = splitValue(String(value ?? ""), home);
   const [country, setCountry] = useState(initial.country);
-  const countries = useMemo(countryOptions, []);
 
   // Follow external value changes (e.g. form reset or loading a patient).
   useEffect(() => {
     const s = splitValue(String(value ?? ""), home);
     if (String(value ?? "").startsWith("+")) setCountry(s.country);
-    else if (!value) setCountry(home);
+    else setCountry(home); // numbers without "+" are always in the account's own country
   }, [value, home]);
 
   const national = country === home ? String(value ?? "") : splitValue(String(value ?? ""), home).national;
@@ -53,7 +56,7 @@ const PhoneInput = forwardRef<HTMLInputElement, Props>(({ value, onChange, class
       <select
         aria-label="Country code"
         className="h-10 w-[96px] shrink-0 rounded-md border border-input bg-background px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-        value={country}
+        value={known(country) ? country : home}
         disabled={disabled}
         onChange={(e) => { setCountry(e.target.value); emit(e.target.value, national); }}
       >

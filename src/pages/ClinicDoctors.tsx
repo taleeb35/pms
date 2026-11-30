@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import PhoneInput from "@/components/PhoneInput";
-import { money, moneySymbol, licLabel } from "@/lib/region";
+import { money, moneySymbol, licLabel, licPlaceholder, licHelp } from "@/lib/region";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -604,11 +604,9 @@ const ClinicDoctors = () => {
                 <Input
                   value={editForm.pmdc_number}
                   onChange={(e) => setEditForm({ ...editForm, pmdc_number: e.target.value })}
-                  placeholder="e.g., 12345-P"
+                  placeholder={licPlaceholder()}
                 />
-                <p className="text-xs text-muted-foreground mt-1">
-                  Pakistan Medical & Dental Council registration
-                </p>
+                <p className="text-xs text-muted-foreground mt-1">{licHelp()}</p>
               </div>
               <div className="col-span-2">
                 <Label>Introduction</Label>

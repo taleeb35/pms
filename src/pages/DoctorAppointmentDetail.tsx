@@ -404,7 +404,7 @@ const DoctorAppointmentDetail = () => {
 
       // Fetch related data in parallel (independent of above)
       await Promise.all([
-        checkDoctorSpecialization(data.doctor_id, !!existingRecordResult),
+        checkDoctorSpecialization(data.doctor_id, !!existingRecordResult, Number(data.consultation_fee) || 0),
         fetchPatientPregnancyDate(data.patient_id),
         fetchDiseaseTemplates(data.doctor_id),
         fetchTestTemplates(data.doctor_id),
@@ -427,7 +427,7 @@ const DoctorAppointmentDetail = () => {
     }
   };
 
-  const checkDoctorSpecialization = async (doctorId: string, hasExistingRecord: boolean = false) => {
+  const checkDoctorSpecialization = async (doctorId: string, hasExistingRecord: boolean = false, appointmentFee: number = 0) => {
     try {
       const { data, error } = await supabase
         .from("doctors")
@@ -442,8 +442,9 @@ const DoctorAppointmentDetail = () => {
       setIsOphthalmologist(spec.includes("ophthal") || spec.includes("eye surgeon") || spec.includes("eye specialist") || spec === "eye doctor");
 
       // Set default consultation fee from doctor's profile if no existing record
-      if (!hasExistingRecord && data?.consultation_fee) {
-        setFormData(prev => ({ ...prev, consultation_fee: data.consultation_fee.toString() }));
+      if (!hasExistingRecord) {
+        const fee = appointmentFee > 0 ? appointmentFee : Number(data?.consultation_fee) || 0;
+        if (fee > 0) setFormData(prev => ({ ...prev, consultation_fee: String(fee) }));
       }
 
       // Fetch procedures

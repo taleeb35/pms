@@ -36,6 +36,8 @@ const DoctorTimeSelect = ({
   const [loading, setLoading] = useState(false);
   const [isUnavailable, setIsUnavailable] = useState(false);
   const [unavailableReason, setUnavailableReason] = useState<string | null>(null);
+  const [showRequired, setShowRequired] = useState(false);
+  useEffect(() => { if (value) setShowRequired(false); }, [value]);
 
   useEffect(() => {
     const fetchTimeSlots = async () => {
@@ -107,9 +109,20 @@ const DoctorTimeSelect = ({
 
   return (
     <>
-      {/* Hidden input for form submission */}
-      {name && <input type="hidden" name={name} value={value || ""} required={required} />}
-      
+      {/* Form value. Not type="hidden": hidden inputs skip "required", so an empty time used to submit silently. */}
+      {name && (
+        <input
+          name={name}
+          value={value || ""}
+          required={required}
+          onChange={() => {}}
+          onInvalid={(e) => { e.preventDefault(); setShowRequired(true); }}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="pointer-events-none absolute h-px w-px opacity-0"
+        />
+      )}
+
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
@@ -120,6 +133,7 @@ const DoctorTimeSelect = ({
             className={cn(
               "w-full justify-between font-normal",
               !value && "text-muted-foreground",
+              showRequired && !value && "border-destructive",
               isUnavailable && timeSlots.length === 0 && "border-destructive"
             )}
           >
@@ -182,6 +196,7 @@ const DoctorTimeSelect = ({
           </ScrollArea>
         </PopoverContent>
       </Popover>
+      {showRequired && !value && <p className="text-sm text-destructive">Pick a time</p>}
     </>
   );
 };

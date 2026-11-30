@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import PhoneInput from "@/components/PhoneInput";
-import { money, moneySymbol, licLabel } from "@/lib/region";
+import { money, moneySymbol, licLabel, licPlaceholder, licHelp } from "@/lib/region";
+import { useRegion } from "@/contexts/RegionContext";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import { validateName, validatePhone, validateEmail, validatePassword, handleNam
 const ClinicAddDoctor = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  useRegion(); // re-render when the clinic's country loads (labels, phone code)
   const [loading, setLoading] = useState(false);
   const [checkingLimit, setCheckingLimit] = useState(true);
   const [canAddDoctor, setCanAddDoctor] = useState(false);
@@ -337,11 +339,11 @@ const ClinicAddDoctor = () => {
                   id="consultationFee"
                   type="number"
                   min="0"
-                  step="100"
+                  step="any"
                   value={formData.consultationFee}
                   onChange={(e) => setFormData({ ...formData, consultationFee: e.target.value })}
                   required
-                  placeholder={`${moneySymbol()} 2000`}
+                  placeholder={`Fee per visit (${moneySymbol()})`}
                 />
               </div>
 
@@ -372,11 +374,9 @@ const ClinicAddDoctor = () => {
                   id="pmdcNumber"
                   value={formData.pmdcNumber}
                   onChange={(e) => setFormData({ ...formData, pmdcNumber: e.target.value })}
-                  placeholder="e.g., 12345-P"
+                  placeholder={licPlaceholder()}
                 />
-                <p className="text-xs text-muted-foreground">
-                  Pakistan Medical & Dental Council registration number
-                </p>
+                <p className="text-xs text-muted-foreground">{licHelp()}</p>
               </div>
             </div>
 

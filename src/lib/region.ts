@@ -118,6 +118,11 @@ export const idLabel = () => nationalIdLabel(active.country_code);
 export const idPlaceholder = () =>
   active.country_code === "PK" ? "Enter CNIC (e.g., 12345-1234567-1)" : "Enter national ID number (optional)";
 export const licLabel = () => licenceLabel(active.country_code);
+export const licPlaceholder = () => (active.country_code === "PK" ? "e.g., 12345-P" : "Licence or registration number");
+export const licHelp = () =>
+  active.country_code === "PK"
+    ? "Pakistan Medical & Dental Council registration number"
+    : "Registration number from the doctor's medical council or licensing board";
 export const isPakistan = () => active.country_code === "PK";
 
 /** A5: possible phone number for its country; local numbers (no "+") use the account country. */

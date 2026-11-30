@@ -210,13 +210,18 @@ const ClinicAppointmentDetail = () => {
       setAppointment(data);
       
       // Fetch related data
-      await Promise.all([
+      const [doctorFee, hasRecord] = await Promise.all([
         checkDoctorSpecialization(data.doctor_id),
         fetchExistingRecord(data.id),
         fetchPatientPregnancyDate(data.patient_id),
         fetchDiseaseTemplates(data.doctor_id),
         fetchTestTemplates(data.doctor_id),
       ]);
+      // New visit: start the fee at the appointment's fee, or the doctor's default fee.
+      if (!hasRecord) {
+        const fee = Number(data.consultation_fee) > 0 ? Number(data.consultation_fee) : Number(doctorFee) || 0;
+        if (fee > 0) setFormData((prev) => (prev.consultation_fee ? prev : { ...prev, consultation_fee: String(fee) }));
+      }
     } catch (error: any) {
       console.error("Error fetching appointment:", error);
       toast({ title: "Error", description: "Failed to load appointment details", variant: "destructive" });
@@ -247,8 +252,10 @@ const ClinicAppointmentDetail = () => {
       if (data?.clinic_id) {
         fetchICDCodes(data.clinic_id);
       }
+      return data?.consultation_fee ?? null;
     } catch (error) {
       console.error("Error checking doctor specialization:", error);
+      return null;
     }
   };
 
@@ -365,7 +372,7 @@ const ClinicAppointmentDetail = () => {
 
     if (error && error.code !== 'PGRST116') {
       console.error("Error fetching visit record:", error);
-      return;
+      return true; // unknown: don't prefill over a record we couldn't read
     }
 
     if (data) {
@@ -420,6 +427,7 @@ const ClinicAppointmentDetail = () => {
         setNextVisitDate(new Date(data.next_visit_date));
       }
     }
+    return !!data;
   };
 
   const calculateAge = (dob: string) => {
