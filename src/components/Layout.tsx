@@ -159,7 +159,9 @@ const Layout = ({ children }: LayoutProps) => {
       const { error } = await supabase.auth.getUser();
       const status = (error as any)?.status;
       const code = (error as any)?.code;
-      if (error && (code === "session_not_found" || status === 401 || status === 403)) {
+      const ended = code === "session_not_found" || status === 401 || status === 403
+        || (error as any)?.name === "AuthSessionMissingError"; // supabase-js clears the session first, then reports it missing
+      if (error && ended) {
         stopped = true;
         await supabase.auth.signOut({ scope: "local" });
         window.alert("You've been signed out because your password was changed or this session was ended. Please log in again.");
