@@ -149,6 +149,35 @@ const Layout = ({ children }: LayoutProps) => {
     return () => subscription.unsubscribe();
   }, [navigate]);
 
+  // Sign this browser out when its session was ended elsewhere (password changed,
+  // "sign out other devices"). The database already refuses its data; this clears the screen.
+  useEffect(() => {
+    if (!session) return;
+    let stopped = false;
+    const check = async () => {
+      if (stopped || document.visibilityState === "hidden") return;
+      const { error } = await supabase.auth.getUser();
+      const status = (error as any)?.status;
+      const code = (error as any)?.code;
+      if (error && (code === "session_not_found" || status === 401 || status === 403)) {
+        stopped = true;
+        await supabase.auth.signOut({ scope: "local" });
+        window.alert("You've been signed out because your password was changed or this session was ended. Please log in again.");
+        navigate("/login");
+      }
+    };
+    const timer = window.setInterval(check, 60_000);
+    const onVisible = () => { if (document.visibilityState === "visible") check(); };
+    window.addEventListener("focus", check);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      stopped = true;
+      window.clearInterval(timer);
+      window.removeEventListener("focus", check);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [session?.access_token, navigate]);
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate("/");
